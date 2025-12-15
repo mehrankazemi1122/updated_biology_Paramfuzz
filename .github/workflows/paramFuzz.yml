@@ -47,10 +47,8 @@ jobs:
           
           # 1. Download base lists
           curl -s https://wordlists-cdn.assetnote.io/data/manual/wordlist_with_underscores.txt > wlist2.txt
-          curl -s https://raw.githubusercontent.com/danielmiessler/SecLists/master/Discovery/Web-Content/directory-list-lowercase-2.3-big.txt > wlist1.txt
+          curl -s https://wordlists-cdn.assetnote.io/data/automated/httparchive_parameters_top_1m_2025_11_27.txt > wlist1.txt
           curl -s https://wordlists-cdn.assetnote.io/data/manual/jsp.txt > jsp.txt
-          curl -s https://wordlists-cdn.assetnote.io/data/automated/httparchive_directories_1m_2024_05_28.txt > all_dirs.txt
-          curl -s https://raw.githubusercontent.com/mehrankazemi1122/biology_Fuzz/main/port_numbers.txt > port_numbers.txt
           curl -s https://raw.githubusercontent.com/PortSwigger/param-miner/master/resources/words | sort -u > words.txt
 
           # 2. Generate crunch list (1-3 chars alphanumeric + special)
@@ -61,7 +59,7 @@ jobs:
           sed -i 's/^\///' wlist1.txt
           
           # Merge all into full.txt and sort unique
-          cat all_dirs.txt wlist1.txt wlist2.txt 1to3chars.txt words.txt | sort -u > full.txt
+          cat wlist1.txt wlist2.txt 1to3chars.txt words.txt | sort -u > full.txt
           
           echo "Wordlist generation complete. Total lines: $(wc -l < full.txt)"
 
